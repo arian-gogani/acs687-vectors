@@ -1,0 +1,56 @@
+{
+ "what": "A consumed one-shot approval is refused on replay, and the refusal is itself a signed receipt, hash-linked to the allow that consumed the approval. Receipt 0 = executed (consumes apr_acs687once001), receipt 1 = blocked (the replay).",
+ "acs_reason_code": "REPLAY_CONSUMED",
+ "acs_code_number": -32009,
+ "blocked_receipt_seq": 1,
+ "verify": "PYTHONPATH=sdk/src python3 -c \"import json; from trustmere.receipts import verify_chain; print(verify_chain(json.load(open('docs/standards/acs687/refusal_receipt_chain.json'))['chain']))\"",
+ "deterministic_keys": {
+  "customer_seed": "sha256('trustmere-acs687-customer-v1')",
+  "sdk_seed": "sha256('trustmere-acs687-sdk-v1')",
+  "salt": "sha256('trustmere-acs687-fixed-salt-v1')[:16]"
+ },
+ "chain": {
+  "mandate_id": "mnd_acs687demo0001",
+  "sdk_public_key": "ed74d2e7ffb4ae836545dadd4359a33150e4050f776ff4826f203e6f4e0f1d35",
+  "receipts": [
+   {
+    "body": {
+     "seq": 0,
+     "prev": "genesis",
+     "mandate_id": "mnd_acs687demo0001",
+     "action": {
+      "type": "refund",
+      "target_id": "ORD-7731",
+      "amount_cents": 1000,
+      "currency": "usd"
+     },
+     "context_hash": "35d93dde7a3b1e43e9f92ce26e1dbb7319a6d0eb511a913373e97be8db62b0ad",
+     "decision": "executed",
+     "reason": "within signed exception apr_acs687once001",
+     "ts": 1765100200
+    },
+    "receipt_hash": "c7c6e4ed6c1964333f0da8194e54ac35566d4e4b2d642a512d99eb0e75aa61ca",
+    "sdk_signature": "2850e776817f743bef6d26736d9562312221c18baa8c6a1bf1961c0e21be1e3018b21efc2ae6e73e9474110f8cb9b80d2060fdd4f27273eb85098b63ab813400"
+   },
+   {
+    "body": {
+     "seq": 1,
+     "prev": "c7c6e4ed6c1964333f0da8194e54ac35566d4e4b2d642a512d99eb0e75aa61ca",
+     "mandate_id": "mnd_acs687demo0001",
+     "action": {
+      "type": "refund",
+      "target_id": "ORD-7731",
+      "amount_cents": 1000,
+      "currency": "usd"
+     },
+     "context_hash": "927c219249189744dc3fcd38826662e1aecf4e75b0276b023934e472fed49655",
+     "decision": "blocked",
+     "reason": "approval apr_acs687once001 already consumed",
+     "ts": 1765100260
+    },
+    "receipt_hash": "029683ebcb6525a76970994dcc3c5c546bc3dc3fcdd85c1ee6f8d16a7f4d093c",
+    "sdk_signature": "9c41810311a62303baa8e50d3a91eb94927ab7fb8b061447c7d35783bf047de8ab5148914b02898fa4b0e5e634e1fde881427111e0d5525835e6487a0ecd6c00"
+   }
+  ]
+ }
+}
